@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.taste-skill/
+.agents/skills/design-taste-frontend/
+.qa/
+*.log
+.env.local
+
+# Keep the standalone identity kit local. The website imports this wordmark.
+/Outlier-Forums-Identity-*.zip
+/brand-concept/*
+!/brand-concept/stacked-on-dark.svg
