@@ -13,5 +13,5 @@ export const site = {
   logo,
   illustration: '/summit.webp',
   smallIllustration: '/summit-small.webp',
-  communityIllustration: '/community.webp',
+  communityIllustration: '/community-flight.webp',
 }

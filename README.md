@@ -9,11 +9,19 @@ A single-page React and Vite site. Run `npm ci` and `npm run dev` for local deve
 3. Set the Open Graph image in [index.html](index.html) to the full public URL of `/outlier-forums.png` once a domain is available. Rebuild after changing configuration.
 4. Check each destination on the published site. The fellowship action must remain disabled until all eight criteria are checked. Unchecking any criterion disables it again. No responses are stored by the website.
 
+## Scroll and navigation
+
+The persistent Apply now link leads to the eight-item checklist at `#apply`. Explore the Fellowship links to the programme details at `#fellowship`. Both use native anchors with space for the sticky header.
+
+[story.js](src/story.js) uses GSAP ScrollTrigger to highlight the manifesto and turn the three prints in reading order. CSS keeps the programme heading in view beside the numbered steps. The page uses normal browser scrolling throughout. Pause motion and the system reduced-motion setting show all three prints in a single column and keep every paragraph at full contrast. Short screens also use the stacked layout.
+
 ## Design resources
 
 The header and footer share the [stacked pixel O wordmark](brand-concept/stacked-on-dark.svg). The [tab icon](public/mark.svg) matches the kit’s adaptive favicon. The [home-screen icon](public/apple-touch-icon.png) uses the square avatar, and the [link preview](public/outlier-forums.png) pairs the wordmark with the pixel landscape.
 
 The opening uses a procedural pixel landscape in [landscape.js](src/landscape.js) and a [climber sprite](public/climber.svg). The original summit illustration serves as the fallback for browsers without a 2D canvas.
+
+The project ideas in [content.js](src/content.js) are illustrative examples. The [workbench](src/workbench.js) cycles through the robotic arm, air sensor and mini satellite while in view. Pause holds a project for reading. When site motion is off, Next project steps through still illustrations. The desk and prototype stickers come from the Outlier Forums identity kit.
 
 ## Pixel interactions
 

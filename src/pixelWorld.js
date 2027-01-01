@@ -12,7 +12,7 @@ function readability(width, height, cell) {
   const range = document.createRange()
   while (walker.nextNode()) {
     const node = walker.currentNode
-    if (!node.data.trim() || node.parentElement.closest('dialog, .landscape, .actions')) continue
+    if (!node.data.trim() || node.parentElement.closest('header, dialog, .landscape, .actions, .deck, #fellowship')) continue
     range.selectNodeContents(node)
     for (const box of range.getClientRects()) {
       const x0 = floor(box.left / cell), x1 = ceil(box.right / cell)
@@ -35,10 +35,8 @@ function pageGeometry(cell) {
     return { y: (bounds.top + scrollY) / cell, h: bounds.height / cell }
   }
   const hero = box('.landscape')
-  const pillars = box('.pillars')
-  const intro = box('#about p')
-  const gap = pillars.y - intro.y - intro.h
-  const fellowship = box('#fellowship')
+  const deck = box('.deck')
+  const projects = box('#projects')
   const community = box('#community')
   const footer = box('footer')
   const amplitude = min(12, 46 / cell)
@@ -46,8 +44,8 @@ function pageGeometry(cell) {
     start: round(hero.y),
     rows: round(hero.h),
     streams: [
-      [pillars.y - gap / 2, gap * .29, .95, 1],
-      [fellowship.y + amplitude * 1.1, amplitude * .65, .46, -1],
+      [deck.y, amplitude, .64, 1],
+      [projects.y, amplitude, .46, -1],
       [community.y + amplitude * 1.4, amplitude, .58, 1],
       [footer.y - amplitude * 1.35, amplitude, .88, -1],
     ],
@@ -81,7 +79,14 @@ function buildWorld(canvas, ctx) {
   const rows = ceil(innerHeight / cell) + 4
   const height = ceil(document.getElementById('home').offsetHeight / cell) + rows
   const {start, rows: skyRows, streams} = pageGeometry(cell)
-  const landscape = createLandscape(width, skyRows)
+  const sky = document.querySelector('.landscape')
+  const centre = parseFloat(getComputedStyle(sky).getPropertyValue('--summit')) / 100
+  const size = Math.min(skyRows, width * (centre === .5 ? 1.2 : .64))
+  sky.style.setProperty('--scene-size', size * cell + 'px')
+  const landscape = createLandscape(width, skyRows, centre, size)
+  // Keep the interactive landscape continuous, with deep shadow behind the type.
+  const exposure = Float32Array.from({ length: width }, (_, x) =>
+    centre === .5 ? 1 : min(1, max(.06, (x / width - .34) / .28)))
   const flow = createFlow(width, height)
   const effects = createEffects(width, height, flow, cell)
   const scene = new Float32Array(width * height)
@@ -114,7 +119,12 @@ function buildWorld(canvas, ctx) {
       const y = floor(speck.y + sin(time * 1.25 + speck.phase) * 1.75)
       scene[y * width + x] = 2.7 + 1.9 * sin(time * 1.35 + speck.phase * 4)
     }
-    if (first < start + skyRows && end > start) scene.set(landscape(time), start * width)
+    if (first < start + skyRows && end > start) {
+      const pixels = landscape(time)
+      for (let i = 0; i < pixels.length; i++) {
+        scene[start * width + i] = pixels[i] * exposure[i % width]
+      }
+    }
     for (const stream of streams) {
       if (stream[0] > first - 24 && stream[0] < end + 24) current(scene, width, height, stream, time)
     }
@@ -133,8 +143,8 @@ function buildWorld(canvas, ctx) {
       rgba[p] = rgb >> 16
       rgba[p+1] = (rgb >> 8) & 255
       rgba[p+2] = rgb & 255
-      const sky = i >= start * width && i < (start + skyRows) * width
-      rgba[p+3] = (sky ? 255 : min(255, level * 52)) * opacity[i]
+      const inSky = i >= start * width && i < (start + skyRows) * width
+      rgba[p+3] = (inSky ? 255 : min(255, level * 52)) * opacity[i]
     }
     ctx.putImageData(pixels, 0, 0)
   }

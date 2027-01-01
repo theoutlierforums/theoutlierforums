@@ -50,8 +50,9 @@ export function Header() {
       </button>
       <nav id="main-links" className={open ? 'open' : ''} aria-label="Main">
         {Object.entries(sections).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+        <JoinLink className="header-btn">Join Us</JoinLink>
       </nav>
-      <JoinLink className="btn header-btn">Join Us</JoinLink>
+      <a className="btn primary apply-link" href="#apply">Apply now <Arrow direction="down"/></a>
     </div>
   </header>
 }

@@ -4,22 +4,24 @@ import { site } from './config'
 import { criteria, partnerships, pillars } from './content'
 import { Arrow, Brand, Destination, Header, JoinLink } from './controls'
 import { PixelField } from './PixelField'
+import { Projects } from './Projects'
+import { useStory } from './story'
 import './style.css'
 
-function Hero() {
+function Hero({ motion }) {
   return <section className="hero" aria-labelledby="title">
     <div className="wrap hero-inner">
       <h1 id="title">The Outlier<br/>Forums<span>.</span></h1>
       <div className="intro">
         <p className="slogan">Nurture our nation’s <strong>risk appetite.</strong></p>
-        <p className="summary">A community for unconventional thinkers, independent builders and young innovators willing to experiment, take risks and build beyond convention.</p>
+        <p className="summary">A fellowship and community for independent builders. We fund selected individuals and teams working on ambitious technical projects.</p>
         <div className="actions">
-          <JoinLink>Join the Community</JoinLink>
-          <a className="btn secondary" href="#fellowship">Apply for Fellowship <Arrow direction="right" /></a>
+          <a className="btn primary ts-button" href="#fellowship">Explore the Fellowship <Arrow direction="right" /></a>
+          <JoinLink className="btn secondary">Join the Community</JoinLink>
         </div>
       </div>
     </div>
-    <PixelField/>
+    <PixelField {...motion}/>
   </section>
 }
 
@@ -29,35 +31,52 @@ const symbols = {
   Build: 'M6 1h4v1h2v1h2v1h2v8h-2v1h-2v1h-2v1H6v-1H4v-1H2v-1H0V4h2V3h2V2h2z M2 6v5h2v1h2v1h1V8H6V7H4V6z M14 6v5h-2v1h-2v1H9V8h1V7h2V6z',
 }
 
-function About() {
-  return <section id="about" className="wrap section">
-    <div>
-      <h2>What We Do</h2>
-      <h3>We bring unconventional thinkers and builders together.</h3>
-      <p>A space to collaborate, experiment and turn ambitious ideas into working projects.</p>
+function Manifesto() {
+  return <section id="about" className="wrap manifesto" aria-labelledby="about-title">
+    <h2 id="about-title">What We Do</h2>
+    <div className="statements">
+      <p>Find people who want to see how it works.</p>
+      <p>Bring a rough sketch to the community or a project plan to the fellowship.</p>
+      <p>You can work on your own or with a team.</p>
     </div>
-    <dl className="pillars">
-      {pillars.map(([title, text]) => <div key={title}>
-        <dt>
-          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" fillRule="evenodd"><path d={symbols[title]}/></svg>
-          {title}
-        </dt>
-        <dd>{text}</dd>
-      </div>)}
-    </dl>
+  </section>
+}
+
+function Pillars() {
+  return <section className="deck" aria-label="How we work">
+    <div className="stage">
+      <ol className="pillars">
+        {pillars.map(([title, text], index) =>
+          <li key={title}>
+            <img src={'/' + title.toLowerCase() + '.webp'} alt="" loading="lazy" />
+            <div className="paper">
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" fillRule="evenodd"><path d={symbols[title]}/></svg>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+              <span aria-hidden="true">0{index + 1} / 0{pillars.length}</span>
+            </div>
+          </li>
+        )}
+      </ol>
+    </div>
   </section>
 }
 
 function Checklist() {
   const [selected, setSelected] = useState(() => criteria.map(() => false))
   const count = selected.filter(Boolean).length
-  return <div className="checklist" data-ready={count === criteria.length}>
+  return <section className="wrap checklist" id="apply" aria-labelledby="eligibility" data-ready={count === criteria.length}>
     <div className="progress">
-      <h4 id="eligibility">Eligibility checklist</h4>
+      <h2 id="eligibility">Eligibility checklist</h2>
       <span role="status"><span key={count}>{count} / {criteria.length} checked</span></span>
     </div>
     <div className="meter" aria-hidden="true">
-      {criteria.map((line, i) => <span key={line} className={i < count ? 'filled' : ''}/>)}
+      {criteria.map((line, i) => <svg key={line} className={i < count ? 'filled' : ''} viewBox="0 0 48 12" preserveAspectRatio="none">
+        <path d={i % 2 ? 'M0 9H16L22 3H48' : 'M0 3H26L32 9H48'} />
+        <rect x="4" y={i % 2 ? 6 : 0} width="6" height="6" />
+      </svg>)}
     </div>
     <div role="group" aria-labelledby="eligibility">
       {criteria.map((line, i) => <label key={line}>
@@ -72,31 +91,49 @@ function Checklist() {
       </Destination>
       <small>Meeting the criteria does not guarantee selection.</small>
     </div>
-  </div>
+  </section>
 }
 
 function Fellowship() {
-  return <section id="fellowship" className="band">
-    <div className="wrap split section">
-      <div>
-        <h2>Outlier Fellowship</h2>
-        <h3>Have an ambitious project? <em>Let’s back it.</em></h3>
-        <p>We offer financial assistance and development opportunities to selected individuals and teams building technically ambitious projects.</p>
-        <h4>Supporting evidence</h4>
-        <p>You can share prototypes, CAD models, simulations, code repositories, research, technical documentation or previous projects.</p>
+  return <section id="fellowship" aria-labelledby="programme">
+    <div className="wrap programme-layout">
+      <div className="programme-heading">
+        <h2 id="programme">The Outlier<br/>Fellowship</h2>
+        <img className="prototype-sticker" src="/prototype.svg" alt="Prototype in progress" width="420" height="180"/>
       </div>
-      <Checklist />
+      <ol className="steps">
+        <li>
+          <h3>Funding and support</h3>
+          <p>We offer funding and development opportunities to selected individuals and teams. You’ll need a clearly defined technical project and a plan to build it.</p>
+        </li>
+        <li>
+          <h3>Show us how it works</h3>
+          <p>Share a prototype, CAD model, simulation, code repository or research. Tell us what makes your approach different and what the funding would help you test.</p>
+        </li>
+        <li>
+          <h3>How to apply</h3>
+          <p>Check all eight criteria to unlock the application button. We evaluate each project and review progress with selected fellows.</p>
+          <a className="text-link" href="#apply">Check eligibility <Arrow direction="down"/></a>
+        </li>
+      </ol>
     </div>
   </section>
 }
 
 function Community() {
   return <section id="community" className="community">
-    <img src={site.communityIllustration} alt="" loading="lazy" width="1984" height="793"/>
+    <div className="panorama">
+        <img src={site.communityIllustration} alt="Three fellows test a model glider together at a workshop bench." loading="lazy" width="1536" height="1024"/>
+      <svg className="network" viewBox="0 0 200 56" aria-hidden="true">
+        <path d="M8 40L42 20L78 34L118 8L149 29L189 17M42 20L100 48L149 29"/>
+        {[[8,40],[42,20],[78,34],[118,8],[149,29],[189,17],[100,48]].map(([x,y]) =>
+          <rect key={x} x={x-1} y={y-1} width="2" height="2"/>)}
+      </svg>
+    </div>
     <div className="wrap section">
       <h2>Join the Community</h2>
-      <h3>Find your people.<br/>Build something extraordinary.</h3>
-      <p>Connect with independent builders, engineers and unconventional thinkers.</p>
+      <h3>Stuck on a build?<br/>Bring it to the group.</h3>
+      <p>Meet other builders and engineers on Discord. Share a demo, ask for feedback or find someone to build with.</p>
       <Destination href={site.communityForm} name="Community sign-up">Join the Community <Arrow/></Destination>
       <small>Look for Discord access in the form’s confirmation message.</small>
     </div>
@@ -107,7 +144,7 @@ function Partnerships() {
   return <section id="partnerships" className="wrap section split">
     <div>
       <h2>Partnerships</h2>
-      <h3>Back ideas.<br/>Enable possibilities.</h3>
+      <h3>Back the people building <em>the next prototype.</em></h3>
       <p>Help ambitious projects get the funding, expertise and resources they need.</p>
       <Destination href={site.partnershipEnquiry} name="Partnership enquiry">Let’s Collaborate <Arrow/></Destination>
     </div>
@@ -137,13 +174,17 @@ function Footer() {
 }
 
 function App() {
+  const motion = useStory()
   return <div id="home">
     <a className="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
-      <Hero />
-      <About />
+      <Hero motion={motion} />
+      <Manifesto />
+      <Pillars />
+      <Projects />
       <Fellowship />
+      <Checklist />
       <Community />
       <Partnerships />
     </main>

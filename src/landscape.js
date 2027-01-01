@@ -60,14 +60,14 @@ function skyCell(x, y, grain) {
   }
 }
 
-export function createLandscape(width, height) {
+export function createLandscape(width, height, centre = .5, size = height) {
   const sky = []
   const data = new Uint8Array(width * height)
   for (let i = 0; i < data.length; i++) {
     const col = i % width
     const row = floor(i / width)
-    const x = (col + .5 - width / 2) / height
-    const y = (row + .5) / height
+    const x = (col + .5 - width * centre) / size
+    const y = (row + .5 - (height - size) * .5) / size
     const grain = hash(col, row)
     const ground = mountains(x, y, grain)
     if (ground >= 0) data[i] = ground
