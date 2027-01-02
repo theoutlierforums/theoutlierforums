@@ -13,8 +13,8 @@ function lightParagraphs() {
         trigger: paragraph, start: 'center 88%', end: 'center 18%', scrub: true,
       },
     })
-    timeline.fromTo(paragraph, { color: '#918b83' }, { color: '#f6e9d5', duration: .4, ease: 'sine.inOut' })
-      .to(paragraph, { color: '#918b83', duration: .4, ease: 'sine.inOut' }, .6)
+    timeline.fromTo(paragraph, { '--emphasis': '0%' }, { '--emphasis': '100%', duration: .4, ease: 'sine.inOut' })
+      .to(paragraph, { '--emphasis': '0%', duration: .4, ease: 'sine.inOut' }, .6)
   }
 }
 

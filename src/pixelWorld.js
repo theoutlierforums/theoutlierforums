@@ -37,16 +37,18 @@ function pageGeometry(cell) {
   const hero = box('.landscape')
   const deck = box('.deck')
   const projects = box('#projects')
+  const checklist = box('#apply')
   const community = box('#community')
   const footer = box('footer')
   const amplitude = min(12, 46 / cell)
   return {
     start: round(hero.y),
     rows: round(hero.h),
+    quietStart: checklist.y,
     streams: [
       [deck.y, amplitude, .64, 1],
       [projects.y, amplitude, .46, -1],
-      [community.y + amplitude * 1.4, amplitude, .58, 1],
+      [community.y + amplitude * .2, amplitude, .58, 1],
       [footer.y - amplitude * 1.35, amplitude, .88, -1],
     ],
   }
@@ -78,7 +80,7 @@ function buildWorld(canvas, ctx) {
   const width = ceil(document.documentElement.clientWidth / cell)
   const rows = ceil(innerHeight / cell) + 4
   const height = ceil(document.getElementById('home').offsetHeight / cell) + rows
-  const {start, rows: skyRows, streams} = pageGeometry(cell)
+  const {start, rows: skyRows, quietStart, streams} = pageGeometry(cell)
   const sky = document.querySelector('.landscape')
   const centre = parseFloat(getComputedStyle(sky).getPropertyValue('--summit')) / 100
   const size = Math.min(skyRows, width * (centre === .5 ? 1.2 : .64))
@@ -101,7 +103,10 @@ function buildWorld(canvas, ctx) {
   canvas.style.setProperty('--cell', cell + 'px')
   const dust = []
   for (let i = 0; i < width * height / 410; i++) {
-    dust.push({x: hash(i, 31) * width, y: hash(i, 91) * height, phase: hash(i, 46) * 6.28})
+    const y = hash(i, 91) * height
+    // Keep the streams at section breaks, with fewer specks around the form and closing copy.
+    if (y >= quietStart && i % 4 !== 0) continue
+    dust.push({x: hash(i, 31) * width, y, phase: hash(i, 46) * 6.28})
   }
 
   let previousOffset

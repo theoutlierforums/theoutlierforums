@@ -146,7 +146,6 @@ h1 span {
 #projects, .community, #partnerships { min-height: calc(100svh - var(--header)); align-content: center }
 #projects { background-image: radial-gradient(#f6e9d517 .8px, transparent 1px); background-size: 12px 12px }
 .community { display: grid }
-#partnerships { min-height: 88svh }
 /* Reading passage */
 .manifesto {
   display: grid;
@@ -154,9 +153,16 @@ h1 span {
   align-items: start;
   padding-block: clamp(110px, 27svh, 400px) clamp(96px, 16svh, 230px);
 }
-.manifesto h2 { position: sticky; top: 48svh; margin: .85em 0 0 }
-.statements { max-width: 1060px }
+.manifesto h2 { position: sticky; top: 48svh; margin: .85em 0 0; color: #b13c03 }
+#about h2::before { background: var(--orange) }
+.statements {
+  max-width: 1060px;
+  /* A little black keeps the orange above 3:1 on cream for large type. */
+  color: #eb5005;
+  color: color-mix(in srgb, var(--orange) 92%, black);
+}
 .statements p {
+  color: color-mix(in srgb, currentColor var(--emphasis, 100%), #ad6849);
   font-size: clamp(2.65rem, 5.1vw, 5.9rem);
   font-weight: 470;
   line-height: 1.07;
@@ -215,7 +221,7 @@ h1 span {
 .layered li { position: absolute; inset: 0; min-height: 0; will-change: transform }
 
 /* A quieter paper spread keeps the offer in view as each step passes. */
-#fellowship {
+#about, #fellowship {
   position: relative;
   z-index: 2;
   background: var(--cream);
@@ -226,12 +232,12 @@ h1 span {
   grid-template-columns: 48% 43%;
   justify-content: space-between;
   align-items: start;
-  padding-block: clamp(90px, 16svh, 220px);
+  padding-block: clamp(108px, 19svh, 240px);
 }
 .programme-heading { position: sticky; top: max(calc(var(--header) + 32px), 26svh) }
 #programme { margin: 0; color: inherit; display: block; font-size: min(7.45vw, 127px) }
 .steps { counter-reset: step }
-.steps li { counter-increment: step; padding: 36px 0 clamp(70px, 14svh, 190px); border-top: 1px solid #17120c50 }
+.steps li { counter-increment: step; padding: 36px 0 clamp(90px, 17svh, 200px); border-top: 1px solid #17120c50 }
 .steps li:last-child { padding-bottom: 0 }
 .steps li::before {
   display: block;
@@ -241,17 +247,33 @@ h1 span {
   margin-bottom: clamp(32px, 6svh, 75px);
 }
 .steps h3 { font-size: clamp(2rem, 3.1vw, 3.65rem) }
-.steps p { color: #3c342a }
+.steps p { color: #3c342a; max-width: 41ch; line-height: 1.65 }
 .steps a { margin-top: 28px; font-size: 1.13rem; font-weight: 600 }
 .steps a:hover { color: #953000 }
 .steps a:focus-visible { outline-color: #8b2d08 }
-.checklist { max-width: 920px; padding-block: clamp(65px, 11svh, 150px) }
-#eligibility { display: block; margin: 0; font: 490 clamp(2.1rem, 4.6vw, 4.5rem)/1.06 'Instrument Sans',sans-serif; letter-spacing: -.055em; text-transform: none; color: var(--cream) }
-#apply .progress { padding-bottom: 2rem }
-#apply .apply { justify-content: space-between }
-#apply .apply small { max-width: 48ch }
-.meter { display: flex; margin-bottom: 8px }
-.meter svg { flex: 1; min-width: 0; height: 14px; color: #504940; transition: color .18s }
+.checklist {
+  display: grid;
+  grid-template-columns: 39% 50%;
+  justify-content: space-between;
+  align-items: start;
+  padding-block: clamp(92px, 12svh, 180px) clamp(112px, 16svh, 210px);
+}
+.progress { grid-row: span 2 }
+#eligibility {
+  display: block;
+  margin: 0;
+  max-width: 10ch;
+  font: 490 clamp(2.1rem, 5.7vw, 6.25rem)/1.03 'Instrument Sans',sans-serif;
+  letter-spacing: -.055em;
+  text-transform: none;
+  color: var(--cream);
+}
+@media (min-width: 921px) and (min-height: 600px) {
+  [data-motion="on"] .progress { position: sticky; top: calc(var(--header) + 12svh) }
+}
+.progress span { color: var(--orange); font-variant-numeric: tabular-nums }
+.meter { display: flex; max-width: 350px; margin: clamp(32px, 5svh, 64px) 0 18px }
+.meter svg { flex: 1; min-width: 0; height: 14px; color: #776f65; transition: color .18s }
 .meter path { fill: none; stroke: currentColor; stroke-width: 2 }
 .meter rect { fill: currentColor }
 .meter .filled { color: var(--orange) }
@@ -260,13 +282,13 @@ h1 span {
 /* The workbench sits directly on the same grid as the introductory copy. */
 #projects {
   display: grid;
-  grid-template-columns: 42fr 54fr;
-  column-gap: 4%;
+  grid-template-columns: 40fr 50fr;
+  column-gap: 10%;
   align-content: center;
   border-top: 1px solid var(--line);
 }
-.ideas { align-self: end; margin-bottom: clamp(24px, 2.5vw, 42px) }
-.ideas-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px }
+.ideas { align-self: end; margin-bottom: clamp(32px, 3.5vw, 58px) }
+.ideas-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px }
 .ideas-header h2 { margin-bottom: 0 }
 .bench-control { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: .9rem }
 .bench-control svg, .bench-control:hover { color: var(--orange) }
@@ -279,44 +301,50 @@ h1 span {
 
 /* Shared section typography and lists */
 
-.split { display: grid; grid-template-columns: 45fr 55fr; align-items: center; gap: 8% }
 h2 { color: var(--orange); margin-bottom: 1.75em }
 h2:not(#programme, #eligibility)::before { content: ''; width: .6em; height: .6em; background: currentColor }
 h3 { font-size: clamp(2.5rem, 4.85vw, 5.55rem); line-height: 1.06; letter-spacing: -.05em; font-weight: 470; text-wrap: balance }
 h4 { font-weight: 570; font-size: clamp(1.2rem, 1.65vw, 1.75rem); letter-spacing: -.025em }
-.section p { margin-top: 1.3em; max-width: 42ch }
+.section p { margin-top: 1.3em; max-width: 42ch; text-wrap: pretty }
 .section p + h4 { margin-top: 2em }
 .section h4 + p { font-size: clamp(1rem, 1.15vw, 1.2rem); margin-top: .6em }
-.section p + .btn { margin-top: 2rem }
-.rows > div { display: flex; gap: 6%; align-items: center; border-top: 1px solid var(--line); padding: clamp(28px, 2.7vw, 55px) 0 }
-.rows > div:last-child { border-bottom: 1px solid var(--line) }
-.rows dt { display: flex; align-items: center; gap: 1.2vw; flex: 0 0 40%; font: 700 clamp(1.24rem, 1.64vw, 2rem)/1 "Anybody", sans-serif; font-stretch: 80%; text-transform: uppercase }
-.rows svg { width: clamp(40px, 4vw, 75px); color: var(--orange); transition: transform .5s ease }
-.rows > div:hover svg { transform: rotate(15deg) }
-.rows dd { line-height: 1.5; color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.25rem) }
+.section p + .btn { margin-top: clamp(36px, 5svh, 56px) }
+#partnerships { padding-bottom: clamp(160px, 14vw, 245px) }
+.partner-intro { display: grid; grid-template-columns: 62% 28%; justify-content: space-between; align-items: center }
+.partner-intro h2 { grid-column: 1 / -1; margin-bottom: 40px }
+.partner-intro em { display: block }
+.partner-intro p { margin-top: 0; max-width: 32ch }
+.rows {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8%;
+  margin-top: clamp(88px, 14svh, 180px);
+}
+.rows > div { border-top: 1px solid var(--line); padding-top: clamp(28px, 2.7vw, 48px) }
+.rows dt { font: 700 clamp(1.32rem, 1.8vw, 2rem)/1 "Anybody", sans-serif; font-stretch: 80%; text-transform: uppercase }
+.rows dd { margin-top: 1.1em; max-width: 34ch; line-height: 1.6; color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.25rem); text-wrap: pretty }
 .band { background: #10100f; border-block: 1px solid var(--line) }
-.progress, .footer-top, .footer-bottom { display: flex; justify-content: space-between; gap: 16px; align-items: center }
-.progress { padding-bottom: 1.2em; flex-wrap: wrap }
-.progress span { color: var(--orange); font-variant-numeric: tabular-nums }
+.footer-top, .footer-bottom { display: flex; justify-content: space-between; gap: 16px; align-items: center }
 .checklist label {
   display: flex;
   align-items: start;
-  gap: 16px;
-  padding: 1.05em 0;
+  gap: 20px;
+  padding: 1.3em 0;
+  text-wrap: pretty;
   font-size: clamp(1rem, 1.13vw, 1.24rem);
-  line-height: 1.4;
+  line-height: 1.55;
   cursor: pointer;
   border-bottom: 1px solid var(--line);
   color: #ded8d0;
 }
 .checklist input { flex: none; height: 1.23em; width: 1.23em; accent-color: var(--orange); margin: .08em 0 0 }
 .checklist label:hover { color: white }
-.apply { display: flex; align-items: center; margin-top: 32px; gap: 24px }
+.apply { display: flex; align-items: center; margin-top: clamp(44px, 6svh, 72px); gap: 32px }
 .apply .btn { flex-shrink: 0 }
 small { color: var(--muted); font-size: clamp(.88rem, 1vw, 1.09rem); line-height: 1.5 }
 .apply small { max-width: 31ch }
 .community { background: var(--night) }
-.panorama { position: absolute; top: 50%; right: 0; transform: translateY(-50%); width: min(64%, 1160px) }
+.panorama { position: absolute; top: 53%; right: 0; transform: translateY(-50%); width: min(55%, 1020px) }
 .community img {
   display: block;
   width: 100%;
@@ -326,19 +354,21 @@ small { color: var(--muted); font-size: clamp(.88rem, 1vw, 1.09rem); line-height
 }
 .network { position: absolute; width: 32%; left: 6%; top: 8%; fill: var(--orange); pointer-events: none }
 .network path { stroke: #ff8c445e; fill: none; stroke-width: 1; vector-effect: non-scaling-stroke }
+.community h2 { margin-bottom: 40px }
 .community h3 { max-width: min(16ch, 43vw) }
-.community p, .community small { max-width: min(42ch, 39vw) }
+.community p, .community small { max-width: min(37ch, 36vw); text-wrap: balance }
+.community p { margin-top: 1.8em; line-height: 1.65 }
 .community small { display: block; margin-top: 20px }
 @media (min-width: 1900px) {
   .panorama { right: calc(50% - 950px) }
   .community img { mask-image: linear-gradient(90deg, transparent, black 24%, black 92%, transparent) }
 }
-.footer-top { padding-block: 68px }
-.footer-top p { margin-top: 18px; color: var(--muted); font-size: 1.1rem; max-width: 44ch; line-height: 1.5 }
-.links { display: flex; flex-wrap: wrap; gap: 32px }
+.footer-top { padding-block: clamp(80px, 12svh, 160px) }
+.footer-top p { margin-top: 32px; color: var(--muted); font-size: 1.1rem; max-width: 38ch; line-height: 1.6 }
+.links { display: flex; flex-wrap: wrap; gap: clamp(34px, 4vw, 76px) }
 .text-link, .footer-bottom a { display: inline-flex; gap: .5em; align-items: center; padding-block: 8px }
 .links .arrow { color: var(--orange) }
-.footer-bottom { padding-block: 24px; border-top: 1px solid var(--line); font-size: .94rem }
+.footer-bottom { padding-block: 32px; border-top: 1px solid var(--line); font-size: .94rem }
 dialog { background: #141412; padding: 0; border: 1px solid #f6e9d54a; width: min(420px, 90%); border-radius: 16px; color: inherit }
 dialog > div { padding: 36px }
 dialog::backdrop { background: #050505ce }
@@ -353,8 +383,7 @@ body:has(dialog[open]) { overflow: hidden }
   .actions .btn { font-size: .86rem; gap: .4em }
   .actions .primary { padding-inline: 1em }
   .summary { max-width: 40ch }
-  .rows > div { flex-direction: column; align-items: start; gap: 16px }
-  .split { gap: 6% }
+  .partner-intro { grid-template-columns: 61% 32% }
 }
 @media (max-width: 1100px) {
   :root { --header: 76px }
@@ -380,20 +409,25 @@ body:has(dialog[open]) { overflow: hidden }
   .actions { gap: 14px }
   .actions .btn { font-size: .8rem }
   .intro { max-width: 48vw }
-  .split { grid-template-columns: minmax(0, 1fr); gap: 48px }
-  #projects { grid-template-columns: 1fr; padding-top: 64px }
-  .bench { grid-area: auto; width: min(100%, 570px); margin: 0 auto 40px }
+  .checklist { display: block; max-width: 640px }
+  .progress { margin-bottom: 32px }
+  #eligibility { max-width: none; font-size: clamp(2.1rem, 7vw, 3.5rem) }
+  .meter { max-width: none; margin: 32px 0 14px }
+  #projects { grid-template-columns: 1fr; padding-top: 88px }
+  .bench { grid-area: auto; width: min(100%, 570px); margin: 0 auto 56px }
   .experiment { min-height: 9em }
   .section p, .section h3 { max-width: 620px }
-  .rows > div { align-items: center; flex-direction: row; gap: 5% }
-  .rows dt { gap: 20px }
+  .partner-intro { display: block }
+  .partner-intro p { margin-top: 2em; max-width: 36ch }
+  .rows { gap: 5% }
   .panorama { position: relative; top: auto; transform: none; width: 110%; margin-left: -10%; order: 1 }
   .community img { mask-image: linear-gradient(transparent, black 15%) }
   .network { top: 8%; left: 14%; width: 32% }
   .community { display: flex; flex-direction: column }
-  .community .section { padding-bottom: 0 }
-  .community h3, .community p, .community small { max-width: min(100%, 620px) }
-  .footer-top { align-items: start; flex-direction: column; gap: 24px }
+  .community .section { padding-bottom: clamp(40px, 7svh, 72px) }
+  .community h3 { max-width: 620px }
+  .community p, .community small { max-width: 38ch }
+  .footer-top { align-items: start; flex-direction: column; gap: 48px }
 }
 @media (max-width: 720px) {
   :root { --gutter: 6vw; --header: 70px }
@@ -404,28 +438,28 @@ body:has(dialog[open]) { overflow: hidden }
   .menu-button span { width: 22px }
   .landscape-controls { bottom: 7px }
   .scroll, .motion { font-size: .67rem; gap: 7px; letter-spacing: .045em; background: #050505e6; padding-inline: 6px }
-  .programme-layout { display: block; padding-block: 76px }
-  .programme-heading { position: relative; top: auto; margin-bottom: 56px }
+  .programme-layout { display: block; padding-block: clamp(88px, 13svh, 128px) }
+  .programme-heading { position: relative; top: auto; margin-bottom: 80px }
   #programme { font-size: 12.4vw }
   .prototype-sticker { position: absolute; right: 1%; bottom: -4%; width: 27vw; rotate: 6deg }
-  .steps li { padding-block: 24px 64px }
-  .steps li::before { margin-bottom: 18px }
-  .steps p { max-width: 100% }
-  .section { padding-block: 74px }
+  .steps li { padding-block: 28px 84px }
+  .steps li::before { margin-bottom: 32px }
+  .section { padding-block: clamp(96px, 14svh, 148px) }
   h2 { margin-bottom: 22px }
   h3 { font-size: min(12vw, clamp(2.15rem, 8.7vw, 3.3rem)); hyphens: auto }
-  .split { gap: 42px }
-  .rows > div { flex-direction: column; align-items: start; gap: 12px; padding-block: 24px }
-  .rows dt { gap: 16px; font-size: 1.4rem }
-  .rows svg { width: 36px }
-  .checklist label { gap: 14px }
-  .apply { align-items: start; flex-direction: column; gap: 16px }
+  .partner-intro em { display: inline }
+  .rows { grid-template-columns: 1fr; gap: 44px; margin-top: 80px }
+  .rows dt { font-size: 1.4rem }
+  .rows dd { margin-top: .9em }
+  .checklist label { gap: 16px }
+  .apply { align-items: start; flex-direction: column; gap: 20px }
   .apply small { max-width: none }
   .links { gap: 18px; font-size: .94rem }
   .footer-bottom, .footer-bottom small { font-size: .81rem }
-  .footer-top { padding-block: 44px }
+  .footer-top { padding-block: 72px }
 }
 @media (max-width: 384px) {
+  .community h3 { font-size: 9.4vw }
   .links { gap: 13px; font-size: .84rem }
   .footer-bottom { flex-wrap: wrap }
 }
@@ -501,7 +535,7 @@ nav a::after, .text-link::after, .footer-bottom a::after, .rows > div::after {
   transition: clip-path .24s steps(12);
   pointer-events: none;
 }
-.rows > div::after { bottom: -2px; transition-duration: .45s; transition-timing-function: steps(36) }
+.rows > div::after { bottom: auto; top: -2px; transition-duration: .45s; transition-timing-function: steps(36) }
 :is(nav a, .text-link, .footer-bottom a, .rows > div):is(:hover,:focus-visible)::after { clip-path: inset(0) }
 .rows dt { transition: color .25s, translate .25s }
 .rows > div:hover dt { color: var(--orange); translate: 5px 0 }

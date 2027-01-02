@@ -32,12 +32,14 @@ const symbols = {
 }
 
 function Manifesto() {
-  return <section id="about" className="wrap manifesto" aria-labelledby="about-title">
-    <h2 id="about-title">What We Do</h2>
-    <div className="statements">
-      <p>Find people who want to see how it works.</p>
-      <p>Bring a rough sketch to the community or a project plan to the fellowship.</p>
-      <p>You can work on your own or with a team.</p>
+  return <section id="about" aria-labelledby="about-title">
+    <div className="wrap manifesto">
+      <h2 id="about-title">What We Do</h2>
+      <div className="statements">
+        <p>Find people who want to see how it works.</p>
+        <p>Bring a rough sketch to the community or a project plan to the fellowship.</p>
+        <p>You can work on your own or with a team.</p>
+      </div>
     </div>
   </section>
 }
@@ -70,13 +72,13 @@ function Checklist() {
   return <section className="wrap checklist" id="apply" aria-labelledby="eligibility" data-ready={count === criteria.length}>
     <div className="progress">
       <h2 id="eligibility">Eligibility checklist</h2>
+      <div className="meter" aria-hidden="true">
+        {criteria.map((line, i) => <svg key={line} className={i < count ? 'filled' : ''} viewBox="0 0 48 12" preserveAspectRatio="none">
+          <path d={i % 2 ? 'M0 9H16L22 3H48' : 'M0 3H26L32 9H48'} />
+          <rect x="4" y={i % 2 ? 6 : 0} width="6" height="6" />
+        </svg>)}
+      </div>
       <span role="status"><span key={count}>{count} / {criteria.length} checked</span></span>
-    </div>
-    <div className="meter" aria-hidden="true">
-      {criteria.map((line, i) => <svg key={line} className={i < count ? 'filled' : ''} viewBox="0 0 48 12" preserveAspectRatio="none">
-        <path d={i % 2 ? 'M0 9H16L22 3H48' : 'M0 3H26L32 9H48'} />
-        <rect x="4" y={i % 2 ? 6 : 0} width="6" height="6" />
-      </svg>)}
     </div>
     <div role="group" aria-labelledby="eligibility">
       {criteria.map((line, i) => <label key={line}>
@@ -141,12 +143,14 @@ function Community() {
 }
 
 function Partnerships() {
-  return <section id="partnerships" className="wrap section split">
-    <div>
+  return <section id="partnerships" className="wrap section">
+    <div className="partner-intro">
       <h2>Partnerships</h2>
       <h3>Back the people building <em>the next prototype.</em></h3>
-      <p>Help ambitious projects get the funding, expertise and resources they need.</p>
-      <Destination href={site.partnershipEnquiry} name="Partnership enquiry">Let’s Collaborate <Arrow/></Destination>
+      <div>
+        <p>Help ambitious projects get the funding, expertise and resources they need.</p>
+        <Destination href={site.partnershipEnquiry} name="Partnership enquiry">Let’s Collaborate <Arrow/></Destination>
+      </div>
     </div>
     <dl className="rows">
       {partnerships.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
